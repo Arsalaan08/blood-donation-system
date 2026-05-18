@@ -1,0 +1,318 @@
+/* ============================================
+   THEME SYSTEM - Dark & Light Mode
+   ============================================ */
+
+/* Light Mode (Default) */
+:root.theme-light {
+  /* Primary Colors */
+  --color-primary: #e74c3c;
+  --color-primary-light: #ec7063;
+  --color-primary-dark: #c0392b;
+  
+  /* Secondary Colors */
+  --color-secondary: #3498db;
+  --color-secondary-light: #5dade2;
+  --color-secondary-dark: #2980b9;
+  
+  /* Background Colors */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8f9fa;
+  --color-bg-tertiary: #ecf0f1;
+  
+  /* Text Colors */
+  --color-text-primary: #2c3e50;
+  --color-text-secondary: #7f8c8d;
+  --color-text-light: #95a5a6;
+  
+  /* Status Colors */
+  --color-success: #27ae60;
+  --color-warning: #f39c12;
+  --color-danger: #e74c3c;
+  --color-info: #3498db;
+  
+  /* Border & Shadow */
+  --color-border: #bdc3c7;
+  --color-border-light: #ecf0f1;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark Mode */
+:root.theme-dark {
+  /* Primary Colors */
+  --color-primary: #e74c3c;
+  --color-primary-light: #ec7063;
+  --color-primary-dark: #a93226;
+  
+  /* Secondary Colors */
+  --color-secondary: #3498db;
+  --color-secondary-light: #5dade2;
+  --color-secondary-dark: #1f618d;
+  
+  /* Background Colors */
+  --color-bg-primary: #1a1a1a;
+  --color-bg-secondary: #2d2d2d;
+  --color-bg-tertiary: #3a3a3a;
+  
+  /* Text Colors */
+  --color-text-primary: #ecf0f1;
+  --color-text-secondary: #bdc3c7;
+  --color-text-light: #95a5a6;
+  
+  /* Status Colors */
+  --color-success: #2ecc71;
+  --color-warning: #f39c12;
+  --color-danger: #e74c3c;
+  --color-info: #3498db;
+  
+  /* Border & Shadow */
+  --color-border: #404040;
+  --color-border-light: #2d2d2d;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* Global Styles */
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html, body, #root {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Containers */
+.container, .search-container, .page-container {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+/* Cards & Panels */
+.card, .donor-card, .request-card, .info-item {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  transition: all 0.3s ease;
+}
+
+.card:hover, .donor-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Buttons */
+.btn, button, .btn-search, .btn-contact, .btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn:hover, button:hover, .btn-search:hover, .btn-contact:hover {
+  background-color: var(--color-primary-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-secondary-dark);
+}
+
+/* Input Fields */
+input, textarea, select {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-light);
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+/* Links */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* Tables */
+table, thead, tbody, tr, td, th {
+  border-color: var(--color-border);
+}
+
+thead {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+tbody tr:hover {
+  background-color: var(--color-bg-tertiary);
+}
+
+/* Alerts & Messages */
+.alert, .message-alert, .notification {
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  transition: all 0.3s ease;
+}
+
+.alert-success, .success {
+  background-color: rgba(39, 174, 96, 0.1);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.alert-warning, .warning {
+  background-color: rgba(243, 156, 18, 0.1);
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.alert-danger, .danger {
+  background-color: rgba(231, 76, 60, 0.1);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.alert-info, .info {
+  background-color: rgba(52, 152, 219, 0.1);
+  border-color: var(--color-info);
+  color: var(--color-info);
+}
+
+/* Navigation */
+.navbar {
+  background-color: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.navbar-link {
+  color: var(--color-text-primary);
+}
+
+.navbar-link:hover, .navbar-link.active {
+  color: var(--color-primary);
+}
+
+/* Badges & Tags */
+.badge, .blood-badge, .tag {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-radius: 20px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+}
+
+/* Code Blocks */
+code, pre {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+/* Modals & Dialogs */
+.modal, .dialog {
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-overlay, .dialog-overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-text-secondary);
+}
+
+/* Dividers & Separators */
+hr, .divider {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-border);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+/* Form Elements */
+.form-group label {
+  color: var(--color-text-primary);
+}
+
+.form-control {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-light);
+}
+
+.form-control:focus {
+  background-color: var(--color-bg-secondary);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+/* Page Backgrounds */
+.page-container, .hero-section {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+/* Grid & Flex Items */
+.grid-item, .flex-item {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+}
+
+/* Animations */
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    transition-duration: 0.3s;
+  }
+}
+
+/* Accessibility */
+@media (prefers-contrast: more) {
+  :root.theme-light {
+    --color-text-primary: #000;
+  }
+  
+  :root.theme-dark {
+    --color-text-primary: #fff;
+  }
+}

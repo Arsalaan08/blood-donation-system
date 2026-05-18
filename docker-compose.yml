@@ -14,6 +14,12 @@ services:
       - mongodb_data:/data/db
     networks:
       - blood-donation-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
 
   # Backend API
   backend:
@@ -25,22 +31,26 @@ services:
       - "5000:5000"
     environment:
       PORT: 5000
-      MONGO_URI: mongodb://root:password@mongodb:27017/blood-donation?authSource=admin
+      MONGO_URI: mongodb://root:password@mongodb:27017/bloodDonationDB?authSource=admin
       NODE_ENV: development
+      NODE_OPTIONS: --openssl-legacy-provider
     depends_on:
-      - mongodb
+      mongodb:
+        condition: service_healthy
     volumes:
       - ./backend:/app
       - /app/node_modules
     networks:
       - blood-donation-network
-    command: npm install && node server.js
+    restart: on-failure
 
   # Frontend
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        REACT_APP_API_URL: http://backend:5000
     container_name: blood-donation-frontend
     ports:
       - "3000:3000"

@@ -1,0 +1,397 @@
+/* Search Blood Page */
+.search-blood-page {
+  min-height: calc(100vh - 70px);
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 40px 20px;
+}
+
+.search-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.search-blood-page h1 {
+  color: #8b0000;
+  font-size: 36px;
+  text-align: center;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 40px;
+}
+
+/* Blood Group Selector */
+.blood-group-selector {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.blood-group-selector h3 {
+  color: #8b0000;
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.blood-group-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 12px;
+}
+
+.city-search-group {
+  margin-top: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.city-search-group label {
+  font-weight: 600;
+  color: #8b0000;
+}
+
+.city-search-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.city-search-group input:focus {
+  outline: none;
+  border-color: #c41e3a;
+  box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.1);
+}
+
+.blood-group-btn {
+  padding: 15px 20px;
+  border: 2px solid #e0e0e0;
+  background: white;
+  color: #666;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.blood-group-btn:hover {
+  border-color: #c41e3a;
+  background-color: #f8f9fa;
+  transform: translateY(-2px);
+}
+
+.blood-group-btn.active {
+  background: linear-gradient(135deg, #8b0000, #c41e3a);
+  color: white;
+  border-color: #8b0000;
+  box-shadow: 0 5px 15px rgba(139, 0, 0, 0.3);
+}
+
+/* Search Button */
+.btn-search {
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #8b0000 0%, #c41e3a 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-search:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(139, 0, 0, 0.3);
+}
+
+.btn-search:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Message Alert */
+.message-alert {
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 600;
+  animation: slideDown 0.3s ease;
+}
+
+.message-alert.info {
+  background: #d1ecf1;
+  border-color: #bee5eb;
+  color: #0c5460;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Results Section */
+.results-section {
+  margin: 40px 0;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.results-section h2 {
+  color: #8b0000;
+  margin-bottom: 25px;
+  font-size: 24px;
+  text-align: center;
+}
+
+/* Donors Grid */
+.donors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.donor-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border-left: 5px solid #c41e3a;
+}
+
+.donor-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.donor-header {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.donor-header h3 {
+  color: #8b0000;
+  margin: 0;
+  font-size: 18px;
+}
+
+.blood-badge {
+  background: linear-gradient(135deg, #8b0000, #c41e3a);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.donor-details {
+  padding: 20px;
+}
+
+.donor-details p {
+  margin: 10px 0;
+  color: #555;
+  line-height: 1.6;
+}
+
+.donor-details strong {
+  color: #8b0000;
+}
+
+/* Contact Button */
+.btn-contact {
+  width: 100%;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #8b0000, #c41e3a);
+  color: white;
+  border: none;
+  border-radius: 0 0 12px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.btn-contact:hover {
+  background: linear-gradient(135deg, #6b0000, #a41e3a);
+  transform: scale(1.02);
+}
+
+/* No Results */
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.no-results .emoji {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.no-results p:first-of-type {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.no-results .hint {
+  color: #999;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Info Section */
+.info-section {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  margin-top: 40px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.info-section h3 {
+  color: #8b0000;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 22px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.info-item {
+  text-align: center;
+}
+
+.info-icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.info-item h4 {
+  color: #8b0000;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.info-item p {
+  color: #666;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .search-blood-page {
+    padding: 20px 15px;
+  }
+
+  .search-blood-page h1 {
+    font-size: 28px;
+  }
+
+  .blood-group-selector {
+    padding: 25px;
+  }
+
+  .blood-group-buttons {
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+    gap: 10px;
+  }
+
+  .blood-group-btn {
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+
+  .donors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .donor-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .blood-group-buttons {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .blood-group-btn {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}

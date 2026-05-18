@@ -9,6 +9,10 @@ RUN npm install
 
 COPY . .
 
+# Build with environment variables
+ARG REACT_APP_API_URL=http://backend:5000
+ENV REACT_APP_API_URL=$REACT_APP_API_URL
+
 RUN npm run build
 
 # Production stage
